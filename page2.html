@@ -1,0 +1,343 @@
+<!-- Page2.html : Chapter 2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 2 – C++ basics, datatype, operators and logic flows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+
+<main class="book-page">
+    <header>
+        <h1>Chapter 2,C++ basics, datatype,operators and logic flows (Day 4, Day 6,Day 13,15)</h1>
+    </header>
+    <section class="card">
+      <ul>
+        <li>Math basics: +,-,*,/,&amp;, ++,--,+=,-=,etc
+          <ul>
+            <li>Compound Assignments, +=, -=. *=, /=, %=</li>
+            <li>a++: a first, then a=a+1, vs ++a, a=a+1, then a
+              <ul>
+                <li>a++, a--: change a, then use new value of a in the expression which a resides</li>
+                <li>++a, –a; Use current value of a in expression in which a resides, then change a</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Logics: &amp;&amp; || != &gt;= &lt;= ==</li>
+        <li>Flow logic
+          <ul>
+            <li>If statement: <code>if () {} else {}</code></li>
+            <li>Switch statement: common to use break to exit the current selection of switch</li>
+            <li>While statement &amp; do while statement</li>
+            <li>For statement, continue, break
+              <ul>
+                <li>Iterate over elements: <code>auto&amp; a:b</code> or <code>int a:b</code> //if you know type of a</li>
+                <li>By using iterator: <code>begin()</code>, <code>end()</code>, <code>itr++</code></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Flow logic code example</summary>
+        <pre><code>//switch
+switch (integer expr) {
+case c1: stmt1;
+case c2: stmt2;
+    break;
+case 3: {
+    Blah blah blah
+    break;
+}
+default: stmtlast;
+}
+
+//for loop example
+Vector&lt;int&gt; A(100,0);
+Int arr[]={10,20,30,40};
+For (auto&amp; a:A){printf("%d\n",a);}
+For (int a:A){printf("%d\n",a);}
+For (int e:arr){printf("%d\n",a);}
+For (auto itr=A.begin();itr!=A.end();++itr){cout&lt;&lt;*itr&lt;&lt;endl;</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Data Type: see belows for summary (Day15)</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Bytes (32-bit OS)</th>
+            <th>Bytes (64-bit OS)</th>
+            <th>Max Value (Signed) / Range (Unsigned)</th>
+            <th>Language</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>char</td>
+            <td>1</td>
+            <td>1</td>
+            <td>-128 to 127</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>unsigned char</td>
+            <td>1</td>
+            <td>1</td>
+            <td>0 to 255</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>short (short int)</td>
+            <td>2</td>
+            <td>2</td>
+            <td>-32768 to 32767</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>unsigned short</td>
+            <td>2</td>
+            <td>2</td>
+            <td>0 to 65535</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>int</td>
+            <td>4</td>
+            <td>4</td>
+            <td>-2147483648 to 2147483647</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>unsigned int</td>
+            <td>4</td>
+            <td>4</td>
+            <td>0 to 4294967295</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>long (long int)</td>
+            <td>4</td>
+            <td>8</td>
+            <td>-2147483648 to 2147483647 (32-bit) / -9223372036854775808 to 9223372036854775807 (64-bit)</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>unsigned long</td>
+            <td>4</td>
+            <td>8</td>
+            <td>0 to 4294967295 (32-bit) / 0 to 18446744073709551615 (64-bit)</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>long long</td>
+            <td>8</td>
+            <td>8</td>
+            <td>-9223372036854775808 to 9223372036854775807</td>
+            <td>C/C++ (C99+/C++11+)</td>
+          </tr>
+          <tr>
+            <td>unsigned long long</td>
+            <td>8</td>
+            <td>8</td>
+            <td>0 to 18446744073709551615</td>
+            <td>C/C++ (C99+/C++11+)</td>
+          </tr>
+          <tr>
+            <td>float</td>
+            <td>4</td>
+            <td>4</td>
+            <td>~1.175e-38 to 3.402e38</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>double</td>
+            <td>8</td>
+            <td>8</td>
+            <td>~2.225e-308 to 1.797e308</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>long double</td>
+            <td>8/10/16</td>
+            <td>8/10/16</td>
+            <td>~3.362e-4932 to 1.189e4932 (varies by compiler)</td>
+            <td>C/C++</td>
+          </tr>
+          <tr>
+            <td>bool</td>
+            <td>1</td>
+            <td>1</td>
+            <td>false (0) / true (non-zero)</td>
+            <td>(C++ only)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Implicit Datatypes conversion</h2>
+      <ul>
+        <li>safe: narrow-&gt;wide: char-&gt;short-&gt;int-&gt;long; float-&gt;double</li>
+        <li>Danger: wide-&gt;narrow:
+          <ul>
+            <li>1) chop off bytes,</li>
+            <li>2) cut decimal part (3.14-&gt;(int)3)</li>
+            <li>3) signed&lt;-&gt;unsigned (short(0xFFFF=-1))</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Explicit Type casting:</h2>
+      <ul>
+        <li>C style: <code>int u=(int) x;</code></li>
+        <li>C++ style: <code>int u=int(10)</code></li>
+        <li>C++ safe casting: not required
+          <ul>
+            <li><code>static_cast&lt;int&gt; f</code> //safe</li>
+            <li><code>reinterpret_cast&lt;int&gt; f</code>//unsafe ,implementation defines</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>C type casting code example</summary>
+        <pre><code>double x = 260.1415;
+unsigned char y = x; // char(0,255), y=4 (decimal lost and 260mod 256)
+int a = -1;
+unsigned int b = a; // b = 4294967295
+short s = 0xFFFF; // Signed short: 0xFFFF is two's complement for -1
+long l = s; // l=-1(not expected 65535)
+unsigned int u = 4294967295; // 0xFFFFFFFF
+float f = u; // Error: float lacks precision f=4.2949673e+09
+int x = 10; // 0x0000000A
+char* p = (char*)&amp;x; // 0x0A Error: int* → char* breaks alignment/type semantics
+enum Color { RED=0, GREEN=1, BLUE=2 }; color=[0,1,2]
+color c = static_cast&lt;Color&gt;(3); //c=3, but Forcing conversion to invalid enum value
+int arr[5] = {1,2,3,4,5};
+int* p = arr; int size = sizeof(p)/sizeof(int);//p=1 is pointer</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Lifetime scope (day13)</h2>
+      <ul>
+        <li>Variable defined in (Loop,function,file) only survive for the local region,unless</li>
+        <li>Static: initialized as 0, usually in a function, survive as long as the function is called</li>
+        <li>Global: define at program start and initialized to zero, visible for entire program
+          <ul>
+            <li><code>extern &lt;type&gt; &lt;name&gt;</code> : if defined in file B, file B can also visit it.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Static value code example</summary>
+        <pre><code>#include &lt;stdio.h&gt;
+void m() {
+    static int x = 5; //live for all function call
+    x++;
+    printf("%d ", x);
+}
+int main(void) {
+    m(); //x=6
+    m(); //x=7
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Math.h(Day6):</h2>
+      <p><code>#include &lt;math.h&gt; //power(x,y),sin(x),cos(x),sqrt(x),ceil(x),floor(x),exp(x),log(x),log10(x)</code></p>
+
+      <h2>Const:</h2>
+      <p>means “constant” and prevents modification of the element to which it is applied</p>
+      <pre><code>Const int A;
+Function b (const int a){};</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>C style printf()</h2>
+      <p>Printf prints strings, with placeholders (% symbol plus letter)[may contain additional format information regarding field size and precision] and actual values later</p>
+      <ul>
+        <li>d - decimal (integer type, ld for long int)</li>
+        <li>u - unsigned (integer type that disallows negatives, lu for long unsigned)</li>
+        <li>f - floating point (float, lf for double)</li>
+        <li>c - character</li>
+        <li>s - string</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Random number generation:</h2>
+      <ul>
+        <li>C style: stdlib.h
+          <ul>
+            <li><code>rand()</code> :generate rand number between 0 and RAND_MAX (2^31-1)</li>
+            <li><code>srand()</code> :for seed, call first</li>
+          </ul>
+        </li>
+        <li>C++ style: &lt;random&gt;
+          <ul>
+            <li><code>Std::default_random_engine eng(seed)</code> //set the seed</li>
+            <li><code>std::uniform_int_distribution&lt;int&gt; dist(1,10000)</code></li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Code example to generate random number C style</summary>
+        <pre><code>#include &lt;stdlib.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;time.h&gt;
+int random_int(int min,int max){
+    return min+rand()%(max-min+1);
+}
+int main(){
+    srand(time(NULL)); //use current time as random seed
+    printf("Uniform random integers (1-10000)\n");
+    for (int i=0;i&lt;100;++i){
+        printf("random number %d: %d\n",i,random_int(1,10000));
+    }
+    return 0;
+}</code></pre>
+      </details>
+
+      <details>
+        <summary>C++ random number example</summary>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;random&gt; // For random engines and distributions
+#include &lt;chrono&gt; // For seeding with system time
+int main() {
+    // Seed the random engine with system time (better than time(NULL))
+    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
+    std::default_random_engine eng(seed);
+    // Define a uniform integer distribution between 1 and 100
+    std::uniform_int_distribution&lt;int&gt; dist(1, 10000);
+    // Generate 10 random integers
+    std::cout &lt;&lt; "Uniform Random Integers (1-10000):\n";
+    for (int i = 0; i &lt; 100; i++) {
+        std::cout &lt;&lt; i&lt;&lt;":"&lt;&lt;dist(eng) &lt;&lt; std::endl; // Generate next random number
+    }
+    std::cout &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+
+</body>
+</html>

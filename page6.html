@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 6 C++ container</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    figure img.normalized { width: 100%; max-width: 2400px; height: auto; aspect-ratio: auto; display: inline-block; }
+  </style>
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 6 C++ container (Day 23,24)</h1>
+  </header>
+
+  <section class="card">
+    <ul>
+      <li>Stl: (Like Python sets, dictionaries, collections)
+        <ul>
+          <li>Need to master how to declare</li>
+          <li>Need to master how to initialize the value</li>
+          <li>Need to master how to quote element</li>
+          <li>Need to master the common functions</li>
+        </ul>
+      </li>
+      <li>More class details
+        <ul>
+          <li>Iterator: every container have a pointer called iterator to point from begin() to end() for this container, to declare:
+            <code>type::iterator itr</code>
+            <ul>
+              <li>Position: <code>.begin()</code>, <code>end()</code>, <code>rbegin()</code>, <code>rend()</code></li>
+            </ul>
+          </li>
+          <li>Pair/Tuple usage: <code>tuple&lt;type&gt; name</code>
+            <ul>
+              <li><code>Pair &lt;int,int&gt; a = make_pair(a,b)</code>
+                <ul>
+                  <li><code>a.first</code>, <code>a.second</code></li>
+                </ul>
+              </li>
+              <li><code>tuple&lt;int,int,int&gt; a = make_tuple(a,b,c)</code>
+                <ul>
+                  <li><code>get&lt;0,1,2&gt;(a)</code></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Vector usage: <code>vector&lt;type&gt; name</code>
+            <ul>
+              <li>Dynamic size</li>
+              <li>Initialization example:
+                <code>vector&lt;pair&lt;int,int&gt;&gt; name(100,{0,0})</code>
+              </li>
+              <li><code>a.push_back(value)</code></li>
+              <li><code>a[2]</code></li>
+            </ul>
+          </li>
+          <li>List – implementation of linked list</li>
+          <li>Map: <code>map&lt;string,int&gt; score;</code>
+            <ul>
+              <li>Initialization:
+                <pre><code>score["ham"] = 99;</code></pre>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <figure>
+      <img class="normalized" src="assets/container_difference.png" alt="comparison">
+      <figcaption>Fig. container logics for quick reference</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <figure>
+      <img class="normalized" src="assets/stl_summary.png" alt="comparison">
+      <figcaption>Fig. stl coding summary.</figcaption>
+    </figure>
+
+<details>
+  <summary>stl practise example</summary>
+  <pre><code>
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+const int N=9;
+
+void fastIO() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);
+}
+
+#include &lt;ext/pb_ds/assoc_container.hpp&gt;
+#include &lt;ext/pb_ds/tree_policy.hpp&gt; 
+using namespace __gnu_pbds;
+template &lt;class T&gt;
+using Tree = tree&lt;T, null_type, less&lt;T&gt;, rb_tree_tag, tree_order_statistics_node_update&gt;;
+
+void PrintV(vector&lt;int&gt; a){
+    for (int i=0;i&lt;a.size();i++){
+        cout&lt;&lt;a[i]&lt;&lt;" ";
+    }
+    cout&lt;&lt;endl;
+}
+
+bool compare(const int&amp; a, const int&amp; b)
+{
+    return ((a%3==0)&amp;&amp;(b%3==0));
+}
+
+bool cmp(const pair&lt;int, pair&lt;int, int&gt;&gt; &amp;a,
+         const pair&lt;int, pair&lt;int, int&gt;&gt; &amp;b) {
+    return a.second.second &gt; b.second.second;
+}
+
+bool compare2(const pair&lt;int,int&gt;&amp; a,const pair&lt;int,int&gt;&amp; b)
+{
+    return a.first*a.second&lt;b.first*b.second;
+}
+
+bool Divisible35(const std::pair&lt;int, int&gt;&amp; p) {
+    return p.first % 3 == 1 &amp;&amp; p.second % 5 == 1;
+}
+
+void showqueue(queue&lt;int&gt; q){
+    while(!q.empty())
+    {
+        cout&lt;&lt;q.front()&lt;&lt;" ";
+        q.pop();
+    }
+    cout &lt;&lt; endl;
+}
+
+void showPqueue(priority_queue&lt;int,vector&lt;int&gt;,greater&lt;int&gt;&gt; q){
+    while(!q.empty())
+    {
+        cout&lt;&lt;q.top()&lt;&lt;" ";
+        q.pop();
+    }
+    cout &lt;&lt; endl;
+}
+
+void showstack(stack&lt;int&gt; s)
+{ 
+    while (!s.empty()) 
+    { 
+        cout &lt;&lt;s.top()&lt;&lt;" "; 
+        s.pop(); 
+    } 
+    cout &lt;&lt; '\n'; 
+} 
+
+int learn_array(){
+    int dp[N][2*N],dp2[N];
+    memset(dp,-1,sizeof dp);
+    memset(dp,-1,sizeof(dp));
+    memset(dp,-1,sizeof(int[N][2*N]));
+    memset(dp,-1,sizeof(int)*N*2*N);
+    cout&lt;&lt;sizeof(dp)&lt;&lt;endl;
+
+    sort(dp[1],dp[1]+2*N);
+    sort(dp2,dp2+N);
+}
+
+int learn_vector(){
+    vector&lt;int&gt; a(N,0);
+    iota(a.begin(),a.end(),0);
+    PrintV(a);
+    vector&lt;int&gt; aa(a.begin(),a.begin()+5);
+    PrintV(aa);
+    vector&lt;int&gt;::iterator itr2;
+    itr2=find(a.begin(),a.end(),5);
+    if (itr2!=a.end()){
+        a.erase(itr2,a.end());
+    }
+    PrintV(a);
+
+    vector&lt;int&gt; a1={1,3,6,34,6,33,34,6,4},a2;
+    vector&lt;vector&lt;int&gt;&gt; b(N, vector&lt;int&gt;(N,0));
+    a1.push_back(5);
+    a1.pop_back();
+
+    vector&lt;int&gt;::iterator itr;
+    for (itr=a1.begin();itr!=a1.end();itr++){
+        cout&lt;&lt;*itr&lt;&lt;" ";
+    }
+    cout&lt;&lt;endl;
+
+    sort(a1.begin(),a1.end());
+    reverse(a1.begin(),a1.end());
+    auto last=unique(a1.begin(),a1.end(),compare);
+    a1.erase(last,a1.end());
+
+    for (auto data:a1){
+        cout&lt;&lt;data&lt;&lt;" ";
+    } 
+    cout&lt;&lt;endl;
+
+    vector&lt;pair&lt;int,int&gt;&gt; b1(10,{0,0});
+    b1[3]={4,6};
+    sort(b1.begin(),b1.end(),compare2);
+    vector&lt;pair&lt;int, pair&lt;int,int&gt;&gt;&gt; b2(10,{0,{0,0}});
+    sort(b2.begin(), b2.end(), greater&lt;pair&lt;int, pair&lt;int, int&gt;&gt;&gt;());
+    for (auto data:b1){
+        cout&lt;&lt;data.first&lt;&lt;" "&lt;&lt;data.second&lt;&lt;endl;
+    }
+    b1.erase(remove_if(b1.begin(),b1.end(),Divisible35),b1.end());
+    cout&lt;&lt;"new list"&lt;&lt;endl;
+    for (auto data:b1){
+        cout&lt;&lt;data.first&lt;&lt;" "&lt;&lt;data.second&lt;&lt;endl;
+    }
+
+    fill(b1.begin(),b1.end(),make_pair(0,0));
+    auto itr3=max_element(b1.begin(),b1.end());
+    cout&lt;&lt;itr3-&gt;first&lt;&lt;" "&lt;&lt;itr3-&gt;second&lt;&lt;endl;
+    cout&lt;&lt;distance(b1.begin(),itr3)&lt;&lt;endl;
+
+    cout&lt;&lt;"2D init"&lt;&lt;endl;
+    vector&lt;vector&lt;int&gt;&gt; M2D(6,vector&lt;int&gt;(3,0));
+    cout&lt;&lt;M2D[5][2]+1&lt;&lt;endl;
+
+    rotate(a1.begin(),min(a1.begin(),a1.end())+1,a1.end());
+    rotate(a1.begin(),next(min(a1.begin(),a1.end())),a1.end());         
+}
+
+int learn_queue(){
+    queue&lt;int&gt; q;
+    for (int i=0;i&lt;N;i++){
+        q.push(i);
+    }
+
+    for (auto itr=q.front();itr!=q.back();itr++){
+        cout&lt;&lt;itr&lt;&lt;" ";
+    }
+    cout&lt;&lt;endl;
+    q.pop();
+    cout&lt;&lt;q.front()&lt;&lt;endl;
+    showqueue(q);
+    cout&lt;&lt;"queue`s size is "&lt;&lt;q.size()&lt;&lt;endl;
+
+    priority_queue&lt;pair&lt;int,int&gt;&gt; pq;
+    pq.push({1, 4});
+    pq.push({2, 3});
+    pq.push({3, 2});
+    pq.push({4, 1});
+    cout&lt;&lt;"The priority queue is now: \n";
+    while (!pq.empty()) {
+        auto top = pq.top();
+        cout&lt;&lt;"("&lt;&lt;top.first&lt;&lt;", "&lt;&lt;top.second&lt;&lt;") with product "&lt;&lt;top.first * top.second&lt;&lt;'\n';
+        pq.pop();        
+    }
+    
+    priority_queue&lt;int,vector&lt;int&gt;,greater&lt;int&gt;&gt; pq2;
+    for (int i=0;i&lt;N;i++){
+        pq2.push(i);
+    }
+    showPqueue(pq2);
+}
+
+int learn_stack(){
+    stack&lt;int&gt; s1;
+    for (int i=0;i&lt;N;i++){
+        s1.push(i);
+    }
+    showstack(s1);
+    cout&lt;&lt;"stack`s size is "&lt;&lt;s1.size()&lt;&lt;endl;
+}
+
+void learn_tuple(){
+    tuple&lt;int,int,int&gt; t1=make_tuple(2,3,6);
+    cout&lt;&lt;"learn tuple"&lt;&lt;'\n';
+    cout&lt;&lt;get&lt;0&gt;(t1)&lt;&lt;" "&lt;&lt;get&lt;1&gt;(t1)&lt;&lt;" "&lt;&lt;get&lt;2&gt;(t1)&lt;&lt;endl;
+}
+
+int main(){
+    int option=10;
+    switch (option) {
+        case 1: learn_vector(); break;
+        case 2: learn_queue(); break;
+        case 3: learn_stack(); break;
+        case 4: learn_set(); break;
+        case 5: learn_tuple(); break;
+        default: learn_number(); break;
+    }
+}
+  </code></pre>
+</details>
+  </section>
+
+  <footer class="site-footer">
+    <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+    <p>© C/C++ Review Notebook</p>
+  </footer>
+
+</main>
+</body>
+</html>

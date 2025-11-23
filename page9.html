@@ -1,0 +1,64 @@
+<!-- Page8.html : Chapter 8 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 9 – Overloading: Class constructor and operator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 9 Overloading: Class constructor and operator (Day 27,28,30)</h1>
+  </header>
+
+
+    <section class="card">
+      <h2>Operator overloading(Part of HW7):</h2>
+      <ul>
+        <li>Can overload: + - * / % ^ &amp; | ~ ! = &lt; &gt; += -= *= /= %= ^= &amp;=
+          |= &lt;&lt; &gt;&gt; &lt;&lt;= &gt;&gt;= == != &lt;=&gt; &lt; &lt;= &gt; &gt;= ++ -- [] () -&gt; -&gt;* new
+          delete new[] delete[] and type‐conversion operator T().</li>
+        <li>Cannot overload: . .* :: ?: sizeof, typeid, alignof, decltype,
+          co_await and the
+          static_cast/dynamic_cast/const_cast/reinterpret_cast keywords</li>
+        <li>Syntax rules:
+          <ul>
+            <li><code>Type&amp; operator+=(const Type&amp; B) // compound operation A=B</code></li>
+            <li><code>Complex operator-() const { return Complex(-real, -imag); } //unitary - sign</code></li>
+            <li><code>inline Complex operator+(Complex a, const Complex&amp; b)</code></li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Overloading constructor / assignment example</summary>
+        <pre><code>#include &lt;iostream&gt;
+int x = 0;
+class Foo {
+public:
+    Foo() { x++; }
+    Foo(const Foo &amp;obj) { x += 3; } //= as copy (initialization)
+    Foo&amp; operator=(const Foo &amp;obj) //= as assign
+    { x += 2; return *this; }
+};
+int main() {
+    Foo f1;
+    std::cout&lt;&lt;x&lt;&lt;std::endl; //x=1
+    Foo f2(f1);
+    std::cout&lt;&lt;x&lt;&lt;std::endl; //x=4
+    Foo f3 = f1;
+    std::cout&lt;&lt;x&lt;&lt;std::endl; //x=7
+    f3 = f1;
+    std::cout &lt;&lt; x &lt;&lt; std::endl;//x=9
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+</body>
+</html>

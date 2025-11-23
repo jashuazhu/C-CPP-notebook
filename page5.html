@@ -1,0 +1,129 @@
+<!-- Page5.html : Chapter 5 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 5 – Data structure: link list</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 5,Data structure:link list (Day 16,18)</h1>
+  </header>
+
+  
+    <section class="card">
+      <figure>
+        <img class="normalized" src="assets/linklist.png" alt="comparison" />
+        <figcaption>Fig. A. comparison of distance efficiency.</figcaption>
+      </figure>
+      <ul>
+        <li>Linear data structure in which the elements, called nodes, are not stored at contiguous memory locations (in contrast with arrays)</li>
+        <li>Each node comprises two items - the data it stores and a</li>
+        <li>pointer to the next node: last node’s next pointer points to NULL</li>
+        <li>the entry point is called head
+          <ul>
+            <li>the head pointer is not itself a node; it just holds the address of first node</li>
+          </ul>
+        </li>
+        <li>in an empty linked list, the head pointer points to NULL</li>
+        <li>Operation:
+          <ul>
+            <li>Clear (set head pointer to Null</li>
+            <li>Clear_list (free all nodes)</li>
+            <li>Add_front: create a new node, and insert at front</li>
+            <li>Remove after” set the current`s next to next-&gt;next</li>
+            <li>Remove front; set the parent`s next to me</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Link list code example</summary>
+        <pre><code>#include &lt;stdio.h&gt;
+#include &lt;iostream&gt;
+#include &lt;stdlib.h&gt;
+typedef struct node_ {
+    char data;
+    struct node_ *next;
+} Node;
+Node* create_node(char val){
+    Node* temp=(Node *)malloc(sizeof(Node));
+    if (!temp) {
+        fprintf(stderr, "Memory allocation failed\n");
+        exit(1);
+    }
+    temp-&gt;data=val;
+    temp-&gt;next=nullptr;
+    return temp;
+}
+void add_front(Node ** list_ptr, char val) {
+    Node * n = create_node(val);
+    n-&gt;next = *list_ptr; //new node's next gets address of old first node
+    *list_ptr = n; //head pointer gets address of new node
+}
+void add_after(Node * node, char val){
+    if(node==nullptr) return;
+    Node* temp=create_node(val);
+    temp-&gt;next=node-&gt;next;
+    node-&gt;next=temp;
+}
+void remove_front(Node **list_ptr){
+    if(!list_ptr) return;
+    Node* temp=*list_ptr;
+    *list_ptr=(*list_ptr)-&gt;next;//very important, list_ptr is a pointer to a pointer
+    free(temp);
+}
+void remove_after(Node *node){
+    if (!node ||!node-&gt;next) return;
+    Node *temp=node-&gt;next;
+    node-&gt;next=temp-&gt;next;
+    free(temp);
+}
+void print_list(const Node* head){
+    //for (node *cur=head;cur;cur=cur-&gt;next) also works
+    for (const Node *cur = head;cur!=nullptr;cur=cur-&gt;next){
+        printf("%c-&gt;", cur-&gt;data);
+    }
+    printf("\n");
+}
+void clear_list(Node **list_ptr){
+    Node* cur=*list_ptr;
+    while(cur){
+        Node *temp=cur;
+        cur=temp-&gt;next;
+        free(temp);
+    }
+    *list_ptr = nullptr;
+}
+int main(){
+    Node *a= (Node *)malloc(sizeof(Node)); //c++ must do type casting
+    Node *b= (Node *)malloc(sizeof(Node)); //c++ must do type casting
+    a-&gt;data='A';
+    b-&gt;data='B';
+    a-&gt;next=b;
+    b-&gt;next=nullptr;
+    add_front(&amp;a,'0');//need to modify a`s address, call by reference
+    print_list(a);
+    add_front(&amp;a,'-1');//need to modify a`s address, call by reference
+    print_list(a);
+    add_after(a,'C');
+    print_list(a);
+    remove_front(&amp;a);
+    print_list(a);
+    remove_after(a);
+    print_list(a);
+    clear_list(&amp;a);
+    print_list(a);
+}</code></pre>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+</body>
+</html>

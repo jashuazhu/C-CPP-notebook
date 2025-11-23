@@ -1,0 +1,168 @@
+<!-- Page6.html : Chapter 6 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 7 – Function returns &amp; Template</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 7 C++: function to return multiple values, and Template (Day 24)</h1>
+  </header>
+
+  
+    <section class="card">
+      <p>Functions that return multiple values</p>
+      <ul>
+        <li>Using pair, tuple as container</li>
+        <li>Define struct and typedef， and return</li>
+      </ul>
+
+      <figure>
+        <img src="chapter6_containers.png" alt="">
+      </figure>
+
+      <details>
+        <summary>Pair code example</summary>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;utility&gt; // where pair and make_pair are defined
+using std::pair;
+using std::make_pair;
+using std::cout;
+using std::endl;
+pair&lt;int, int&gt; divmod(int a, int b) {
+    return make_pair(a/b, a%b);
+}
+int main() {
+    pair&lt;int, int&gt; qr_10_5 = divmod(10, 5);
+    pair&lt;int, int&gt; qr_10_3 = divmod(10, 3);
+    cout &lt;&lt; "10/5 quotient=" &lt;&lt; qr_10_5.first
+         &lt;&lt; ", remainder=" &lt;&lt; qr_10_5.second &lt;&lt; endl;
+    cout &lt;&lt; "10/3 quotient=" &lt;&lt; qr_10_3.first
+         &lt;&lt; ", remainder=" &lt;&lt; qr_10_3.second &lt;&lt; endl;
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Struct and typedef: define a container for multiple variable</h2>
+      <pre><code>Struct sth {};//</code></pre>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>struct</th>
+            <th>typedef</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Creates a new type</td>
+            <td>Yes</td>
+            <td>No (just renames)</td>
+          </tr>
+          <tr>
+            <td>Requires struct keyword when declaring</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Changes how code is written</td>
+            <td>Yes</td>
+            <td>Yes (shorter)</td>
+          </tr>
+          <tr>
+            <td>Affects memory layout</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li>Better to use typedef to encapsulate struct as a habit in C++
+          <ul>
+            <li>cleaner syntax, Matches modern C &amp; C++ style</li>
+            <li>Watchout, most common bug to use pointer to a typedef</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Struct / typedef examples</summary>
+        <pre><code>struct Node {
+    T payload; // 'T' is placeholder for a type
+    Node *next;
+};
+typedef struct node_ {
+    char data;
+    struct node_ *next;
+} Node2;
+Int main(){
+    Struct Node A;
+    Node2 A;
+}
+Typedef Node* nodeptr;
+Nodeptr a,b; //a is a node pointer, but b is node!
+//it`s equivalent to Node *a,b;
+//Better to use
+Nodeptr a;
+Nodeptr b;</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Templates usage:</h2>
+      <ul>
+        <li>Templates are a way of writing an object (Node) or function (print_list) so they can work with any type, Defining a template is simultaneously defining a family of related objects/functions</li>
+        <li>You cannot split a C++ template class into tree.h + tree.cpp the same way as non-template classes.If you put template function definitions into tree.cpp, the compiler will not see them when instantiating templates, causing link errors.
+          <ul>
+            <li>OPTION 1 — Recommended:Keep all template definitions inside tree.h</li>
+            <li>OPTION 2 ---explicitly instantiate the template types inside Tree.cpp</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Template Node and print_list example</summary>
+        <pre><code>template&lt;typename T&gt;
+struct Node {
+    T payload;
+    Node *next;
+};
+template&lt;typename T&gt;
+void print_list(Node&lt;T&gt; *head) {
+    Node&lt;T&gt; *cur = head;
+    while(cur != NULL) {
+        cout &lt;&lt; cur-&gt;payload &lt;&lt; " ";
+        cur = cur-&gt;next;
+    }
+    cout &lt;&lt; endl;
+}</code></pre>
+      </details>
+
+      <details>
+        <summary>Explicit template instantiation</summary>
+        <pre><code>// ==========================================================
+// Explicit template instantiation
+// REQUIRED when splitting template into .h / .cpp
+// ==========================================================
+template class Tree&lt;char&gt;;
+template class Tree&lt;int&gt;;
+template class Tree&lt;std::string&gt;;
+template std::ostream&amp; operator&lt;&lt;(std::ostream&amp;, const Tree&lt;char&gt;&amp;);
+template std::ostream&amp; operator&lt;&lt;(std::ostream&amp;, const Tree&lt;int&gt;&amp;);
+template std::ostream&amp; operator&lt;&lt;(std::ostream&amp;, const Tree&lt;std::string&gt;&amp;);</code></pre>
+      </details>
+    </section>
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+</body>
+</html>

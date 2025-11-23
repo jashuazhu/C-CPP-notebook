@@ -1,0 +1,242 @@
+<!-- Page7.html : Chapter 7 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 8 – C++ Class</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 8 C++ Class (Day 27,28,30)</h1>
+  </header>
+    <section class="card">
+      <ul>
+        <li>A group of function and variables</li>
+        <li>Constructor (Function with same name as the class ): to initialize the class entity, first to call once the class entity is created. Strictly matching.</li>
+        <li>If no constructor: called aggregates, a braced list initializes the data members in declaration order.</li>
+      </ul>
+
+      <details>
+        <summary>Rectangle aggregate class example</summary>
+        <pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Rectangle {
+public:
+    double width;
+    double height;
+    void print() const {
+        cout &lt;&lt; "width=" &lt;&lt; width &lt;&lt; ", height=" &lt;&lt; height &lt;&lt; endl;
+    }
+    double area() const {
+        return width * height;
+    }
+};
+int main() {
+    Rectangle r = {30.0, 40.0}; //how the heck r is initialized?
+    // aggregate initialize the r in order, the width=30.0, height=40.0
+    r.print();
+    cout &lt;&lt; "area=" &lt;&lt; r.area() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Class common scope definition</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Key Scope</th>
+            <th>How to use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>public</td>
+            <td>Visible to all Public accessible</td>
+          </tr>
+          <tr>
+            <td>private</td>
+            <td>This class only Avoid internal variable exposed to public, usually define interface public function get()/set() to assess it. But we can define friendly function to access explicitly.</td>
+          </tr>
+          <tr>
+            <td>protected</td>
+            <td>This class and its inherited class By class inherit logic</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Class individual scope fine-tune definition (before variable and function)</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Purpose</th>
+            <th>How to use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>friend</td>
+            <td>External able to visit private elements</td>
+            <td>Not member of a class. Unidirectional, a friend of A to B does not mean a friend of B to A.</td>
+          </tr>
+          <tr>
+            <td>static</td>
+            <td>To all class entity, 1. Initialized automatically；2. not binding to individual entity ；3. cannot be used by this pointer, its for all.</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>mutable</td>
+            <td>To change const</td>
+            <td>Fine tuning: allow to change const memeber</td>
+          </tr>
+          <tr>
+            <td>explicit</td>
+            <td>Forbidding in-explicit adapting for constructor</td>
+            <td>For later reference: fine tuning, not allow in-explicit adapting, for constructor only</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>CTree class example</summary>
+        <pre><code>Class CTree{
+Public: //all can visit
+    Static int count; //auto initialize to 0, shared by all CTree
+    Const int types; //not able to change after class entity is created
+    Static const PI=3.1415;//
+    CTree(int t):types(t) {count++;} //initialize types when create the entity
+private: //only this class can visit
+    char data;
+    CTree * kids;
+    CTree * sibs;
+    CTree * prev;
+    bool addSibling(char ch);
+    bool addSibling(CTree *t);
+    friend bool treeCompare(const CTree *a, const CTree *b);//external function to visit private
+    friend CTree* createDuplicateTree(const CTree *t);
+    friend class CTreeTest;
+};</code></pre>
+      </details>
+
+      <details>
+        <summary>Static members initialization example</summary>
+        <pre><code>Int main(){
+    Int CTree::count =0;//consider it for all CTree
+    CTree A(3); //initialize the const member
+    Static double CTree::PI =3.1415;
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Basic principle of writing of class.h</h2>
+      <ul>
+        <li>Class definition goes in a .h file
+          <ul>
+            <li>Functions can be declared and defined inside class { ... };</li>
+            <li>Only define member function inside the class definition if it’s very short::in line function</li>
+          </ul>
+        </li>
+        <li>Otherwise, put a prototype in the class definition and define the member function in a .cpp file</li>
+      </ul>
+
+      <details>
+        <summary>Runner class header example</summary>
+        <pre><code>#include &lt;string&gt;
+class Runner {
+    std::string name; // runner's name
+    int races; // how many races completed
+    float total_distance; // miles over all completed races
+    float total_time; // hours over all completed races
+public:
+    Runner(const std::string&amp; who) : name(who), races(0), total_distance(0.0f), total_time(0.0f)
+    {} //default construct
+    Runner() : name(“default”), races(0), total_distance(0.0f), total_time(0.0f) {}
+    std::string get_name() const { return name; }
+    float avg_distance() const { return total_distance / races; }
+    // Add stats for a new race (miles in miles, minutes in minutes)
+    void add_race(float miles, float minutes);
+};</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Constructor &amp; Deconstructor: function with no return!</h2>
+      <ul>
+        <li>constructor : initialize the value once a class entity is created</li>
+        <li>Deconstructor: de-initialize once a class entity is deleted, usually free up memory</li>
+        <li>In constructor`s initializer, colon(:) introduces the member-initializer list
+          <ul>
+            <li>Any base class: Base(args) — required for bases that need construction.</li>
+          </ul>
+        </li>
+        <li>Any data member: member(expr) or member{expr} (parens or braces).</li>
+        <li>Can define multiple constructor</li>
+      </ul>
+
+      <details>
+        <summary>DefaultSeven constructor example</summary>
+        <pre><code>#include &lt;iostream&gt;
+class DefaultSeven {
+public:
+    // default value gives us 3 ways to call
+    DefaultSeven(int initial = 7, double val = .5) : i(initial), v(val) { } //member-initializer list
+    int get_i() { return i; }
+    double get_v() { return v; }
+private:
+    int i;
+    double v;
+};
+int main() {
+    DefaultSeven one(10, 20), two(2), tre; // 3 types of initializer
+    std::cout &lt;&lt; one.get_i() &lt;&lt; " " &lt;&lt; one.get_v() &lt;&lt; std::endl;
+    std::cout &lt;&lt; two.get_i() &lt;&lt; " " &lt;&lt; two.get_v() &lt;&lt; std::endl;
+    std::cout &lt;&lt; tre.get_i() &lt;&lt; " " &lt;&lt; tre.get_v() &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+      </details>
+
+      <details>
+        <summary>Runner implementation and usage</summary>
+        <pre><code>//runner.cpp
+#include "runner.h"
+void Runner::add_race(float miles, float minutes) {
+    ++races;
+    total_distance += miles;
+    total_time += minutes / 60.0f; // convert minutes to hours
+}
+//main.cpp
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+int main(){
+    Runner me("A"), you("B");
+    me.add_race(4,50);
+    me.add_race(5,65);
+    you.add_race(4,50);
+    you.add_race(5,65);
+    cout&lt;&lt;"me:"&lt;&lt;me.get_name()&lt;&lt;"-"&lt;&lt;me.avg_distance()&lt;&lt;endl;
+    cout&lt;&lt;"you:"&lt;&lt;you.get_name()&lt;&lt;"-"&lt;&lt;you.avg_distance()&lt;&lt;endl;
+    std::vector&lt;Runner&gt; racers;
+    racers.reserve(10);
+    racers.emplace_back("Alice");
+    //racers.push_back("Alice"); // fail to do "Alice"->string->Runner
+    racers.push_back(Runner{"Alice"}); // construct Runner explicitly
+    racers.push_back(std::string{"Alice"}); // one conversion: string -&gt; Runner
+}</code></pre>
+      </details>
+    </section>
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+</body>
+</html>

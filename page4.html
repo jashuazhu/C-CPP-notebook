@@ -1,0 +1,170 @@
+<!-- Page4.html : Chapter 4 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 4 – Pointer and Function</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 4,Pointer and Function (by value and by reference) (Day7 Day10 Day11)</h1>
+  </header>
+
+  
+    <section class="card">
+      <ul>
+        <li>Pointer basics: point to address, :danger, need to declare the pointer type(how many memory it point)
+          <ul>
+            <li>* (define A is an address or get content of A): <code>int * ptr; type *A=(type *)</code></li>
+            <li>&amp; ( get address of variable: &amp;x,</li>
+            <li>Operation related a pointer
+              <ul>
+                <li><code>ptr++</code>, <code>ptr+=1</code>,<code>(*int)++</code> : move to next address of type</li>
+                <li>-&gt;, quote contents of a pointer, <code>ptr-&gt;value</code></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Typical pointer Array
+          <ul>
+            <li>Array: <code>int a[];</code> init(a)</li>
+            <li>Pass array to a function,: <code>function init( int a[])</code></li>
+            <li>Assign a huge array will fail (stack vs heap):
+              <ul>
+                <li><code>Int A[100000000000]; //fail!</code></li>
+                <li>Using heap instead: stack is limited, we can dynamically use memory in heap</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>2 kind of syntax: use new then must use delete to free, vise versa
+          <ul>
+            <li>C: malloc/calloc and free</li>
+            <li>C++: new and delete</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Pointer Code example</summary>
+        <pre><code>// Key, recall using *, because they are all pointer
+//C style dynamically assign memory
+Int* a=malloc(sizeof(int)*100);
+a=realloc(a, sizeof(int)*1000);
+int* pData = calloc (10, sizeof(int)); //Similar to malloc, but initializes all bits to 0
+free(a);
+Free pData;
+//C++ style dynamically assign memory
+//say defined class complex
+Complex* A=new complex;
+Complex* B=new complex(1.0,2.0); //use constructor of A;
+delete(A);</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Pass by value vs Pass by reference:</h2>
+      <ul>
+        <li>By value: <code>Type function( type A, type B)</code>: value is passed, the change in func never happen in main() ,<code>call(A,B)</code></li>
+        <li>By reference: <code>Type function (type&amp; A, type&amp; B)</code>: reference is passed, the change in func also affect the caller in main() <code>call(A,B)</code> //more common</li>
+        <li>by pointer value: <code>type function(type *A, type *A)</code>, pointer is passed, the change in func also affect caller in main(), <code>call(&amp;A,&amp;B)</code> //Not common, (Day 18)</li>
+        <li>By pointer reference: <code>type function(type **A)</code>, in main <code>call(&amp;ptr)</code> //ptr=&amp;A
+          <ul>
+            <li>In main, not allow to <code>call(&amp;&amp;int)</code>: not valid!</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p>Use stl container better, it auto clean up</p>
+      <pre><code>std::vector&lt;node&gt; nodes(10);</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Function pass by value ,pass by reference example</h2>
+      <details>
+        <summary>function_byVbyR.cpp</summary>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdio.h&gt;
+using namespace std;
+
+void swap(int A,int B){
+    int temp;
+    cout&lt;&lt;"swap function:"&lt;&lt;A&lt;&lt;" "&lt;&lt;B&lt;&lt;endl;    
+    temp=A;A=B;B=temp;
+    cout&lt;&lt;"swap function:"&lt;&lt;A&lt;&lt;" "&lt;&lt;B&lt;&lt;endl;
+}
+
+void swap_ref(int&amp; A,int &amp; B){ //standard by reference, 
+    int temp;
+    cout&lt;&lt;"swap_ref function:"&lt;&lt;A&lt;&lt;" "&lt;&lt;B&lt;&lt;endl;
+    temp=A;A=B;B=temp;
+...
+int main(){
+    int A=10,B=100;
+    swap(A,B);
+    cout&lt;&lt;"swap by value:"&lt;&lt;A&lt;&lt;" "&lt;&lt;B&lt;&lt;endl;
+    swap_ref(A,B);
+    cout&lt;&lt;"swap by ref:"&lt;&lt;A&lt;&lt;" "&lt;&lt;B&lt;&lt;endl;
+    swap_p(&amp;A,&amp;B);//pass address
+    cout&lt;&lt;"swap by pointer:"&lt;&lt;A&lt;&lt;" "&lt;&lt;B&lt;&lt;endl;    
+    
+    int *list=createArray(10);
+    for (int i = 0; i &lt; 10; i++) {
+        printf("%d ", list[i]);
+    }    
+}</code></pre>
+      </details>
+
+      <h2>Function pass pointer by value ,pass by reference example</h2>
+      <details>
+        <summary>function_byPointer.cpp</summary>
+        <pre><code>#include &lt;stdio.h&gt;
+void fun1(int * ip) {//pass by pointer
+    *ip = 10;
+    ip += 1; // increment the address
+}
+
+void fun2(int ** ip) {//Pass a pointer by reference
+    *ip += 1; // increment the address
+}
+
+int main() {
+    int a = 12;
+    int * p = &amp;a;
+    printf("p points to address %p with value %d\n", (void *)p, *p); // (void *) means pointer typer
+    fun1(p); // pass p by value; changes to p will NOT affect p
+    printf("p points to address %p with value %d\n", (void *)p, *p);
+    
+    
+    //p points to address 0062FE98 with value 12
+    //p points to address 0062FE98 with value 10
+    
+    printf("p points to address %p with value %d\n", (void *)p, *p);
+    fun2(&amp;p); // pass p by reference; changes to p will affect p, error to use &amp;&amp;a
+    printf("p points to address %p with value %d\n", (void *)p, *p);
+    
+    //p points to address 0x7ffc6ca8dd6c with value 12
+    //p points to address 0x7ffc6ca8dd70 with value 1823006064
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Make cmd line exe with parameter inputs:</h2>
+      <ul>
+        <li>Usually use argc to get counts of input parameters</li>
+      </ul>
+      <pre><code>int main(int argc, char* argv[ ]) {}
+const string filename = string(argv[1]);</code></pre>
+    </section>
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+</body>
+</html>

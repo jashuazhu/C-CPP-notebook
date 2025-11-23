@@ -1,0 +1,324 @@
+<!-- Page1.html : Chapter 1 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 1 – About Compile and Debug</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    figure img.normalized { width: 100%; max-width: 600px; height: auto; text-align: center; aspect-ratio: auto; display: inline-block; }
+  </style>
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 1, About Compile and Debug:(Day 2,7,8)</h1>
+  </header>
+
+
+    <section class="card">
+      <h2>Ch1. Note 1: Compiling basics</h2>
+      <ul>
+        <li>Step 1: preprocessor
+          <ul>
+            <li>Bring together all the code that belongs together</li>
+            <li>Process the directives that start with #, such as #include</li>
+            <li>We’ll soon also see #define</li>
+          </ul>
+        </li>
+        <li>Step 2: compiler
+          <ul>
+            <li>Turn human-readable source code into object code</li>
+            <li>Might yield warnings &amp; errors if your code has mistakes that are “visible” to compiler</li>
+          </ul>
+        </li>
+        <li>Step 3: linker
+          <ul>
+            <li>Bring together all the relevant object code into a single executable file</li>
+            <li>Might yield warnings &amp; errors if relevant code is missing, there’s a naming conflict, etc</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p>Thus Stages &amp; how to run them explicitly:</p>
+      <ul>
+        <li>Preprocess only: <code>g++ -E file.cpp &gt; file.i</code></li>
+        <li>Compile to assembly: <code>g++ -S file.cpp -o file.s</code></li>
+        <li>Compile to object: <code>g++ -c file.cpp -o file.o</code></li>
+        <li>Link objects to exe: <code>g++ a.o b.o -o app</code></li>
+      </ul>
+
+      <h3>Flags you’ll use 80% of the time</h3>
+      <ul>
+        <li>Language standard: <code>-std=c++17</code> (or <code>-std=c++20</code>).
+          <ul>
+            <li>GNU extensions variant: <code>-std=gnu++17</code>.</li>
+          </ul>
+        </li>
+        <li>Output name: <code>-o appname</code></li>
+        <li>Warnings: <code>-Wall -Wextra -Wpedantic</code>
+          <ul>
+            <li>(Optionally <code>-Werror</code> to make warnings fail the build.)</li>
+          </ul>
+        </li>
+        <li>Debug info: <code>-g</code> (use with a debugger; pairs well with <code>-Og</code>).</li>
+        <li>Optimization: <code>-O0</code> (none), <code>-O1</code>, <code>-O2</code> (good default), <code>-O3</code>, <code>-Ofast</code> (aggressive), <code>-Og</code> (debug-friendly).</li>
+        <li>Defines: <code>-DNAME</code> or <code>-DNAME=value</code></li>
+        <li>Include paths: <code>-I/path/to/headers</code></li>
+        <li>Library paths: <code>-L/path/to/libs</code></li>
+        <li>Link libraries: <code>-lfoo</code> (put libs after your .o/.cpp on the command line)</li>
+      </ul>
+
+      <details>
+        <summary>G++ example code</summary>
+        <pre><code>g++ -std=c++17 -pedantic -Wall -Wextra -c runner.cpp //compile runner.o
+g++ -std=c++17 -pedantic -Wall -Wextra -c main.cpp //compile main.o
+g++ -o main runner.o main.o //link o to one file
+//same as
+g++ -std=c++17 runner.cpp main.cpp -o run
+//Compile and link in one go using the C++17 standard; output executable named run.
+
+$ g++ -c rectangle1.cpp -std=c++11 -pedantic -Wall -Wextra
+//Compile only (no link) to rectangle1.o using C++11, enable lots of warnings, and ask for
+//strict standard conformance.
+$ g++ -o rectangle1 rectangle1.o
+//Link rectangle1.o into an executable named rectangle1.
+$ ./rectangle1 //run the executable dont forget ./, some console need ./ to find local folder</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Ch1. Note 2: Explain the include and Headfile (Day8)</h2>
+
+      <p><code>#include</code> some existing codes that can be used in this cpp</p>
+
+      <details>
+        <summary>C style include code example</summary>
+        <pre><code>//C style
+#include &lt;stdio.h&gt; //FileI/O, NULL, EOF,printf,scanf,fread,...
+#include &lt;stdlib.h&gt; //malloc,free, rand,srand,atol,strtol, abs…
+#include &lt;string.h&gt; //C strings.. Strlen,strcmp,strcpy,strcat,strchr,strstr,
+#include &lt;ctype.h&gt; //check types, islower, isspace</code></pre>
+      </details>
+
+      <details>
+        <summary>C++ style include code example</summary>
+        <pre><code>//C++style
+#include &lt;bits/stdc++.h&gt; // Only works on GCC/Clang, NOT standard portable C++.
+//I/O
+#include &lt;iostream&gt; //to use cin,cout
+#include &lt;sstream&gt;  //to use string stream
+#include &lt;fstream&gt;  //ifstream, ofstream
+#include &lt;iomanip&gt;  // std::setw, std::setprecision, formatting manipulators
+//string
+#include &lt;string&gt;   // std::string, std::stoi, std::stod, etc.
+#include &lt;cstring&gt;  // C-style string funcs: strlen, strcpy, strcmp (from C)
+#include &lt;cctype&gt;   // std::isdigit, std::isalpha, std::tolower, std::toupper
+//stl
+#include &lt;vector&gt;        // std::vector
+#include &lt;array&gt;         // std::array&lt;T,N&gt;
+#include &lt;deque&gt;         // std::deque
+#include &lt;list&gt;          // std::list (doubly linked list)
+#include &lt;forward_list&gt;  // std::forward_list (singly linked)
+#include &lt;queue&gt;         // std::queue, std::priority_queue
+#include &lt;stack&gt;         // std::stack
+#include &lt;set&gt;           // std::set, std::multiset
+#include &lt;map&gt;           // std::map, std::multimap
+#include &lt;unordered_set&gt; // hash set/multiset
+#include &lt;unordered_map&gt; // hash map/multimap
+//util
+#include &lt;algorithm&gt;   // sort, reverse, max_element, lower_bound, etc.
+#include &lt;numeric&gt;     // accumulate, gcd, lcm, inner_product
+#include &lt;utility&gt;     // std::pair, std::swap, std::move, std::forward
+#include &lt;tuple&gt;       // std::tuple, std::tie
+#include &lt;functional&gt;  // std::function, std::bind, std::hash
+//math
+#include &lt;cmath&gt;    // sin, cos, sqrt, pow, abs(double)
+#include &lt;cstdlib&gt;  // abs(int), rand, srand, malloc/free (C utilities)
+#include &lt;limits&gt;   // numeric limits: numeric_limits&lt;int&gt;::max()
+#include &lt;random&gt;   // RNG: mt19937, uniform distributions, etc.
+//time
+#include &lt;chrono&gt; // high_resolution_clock, duration, etc.
+#include &lt;ctime&gt;  // std::time_t, std::tm (C-style time)
+//thread
+#include &lt;thread&gt; // std::thread
+#include &lt;mutex&gt;  // std::mutex, lock_guard, unique_lock
+#include &lt;math.h&gt;   //power(x,y),sin(x),cos(x),sqrt(x),ceil(x),floor(x),exp(x),log(x),log10(x)
+#include &lt;time.h&gt;   //time, clock, mktime,localtime
+#include &lt;limits.h&gt; //INT_MAX,INT_MIN, etc
+#include &lt;assert.h&gt; //assert()
+#include &lt;signal.h&gt; //use signal raise
+#include "myHeader.h" //my local h file
+#include &lt;condition_variable&gt; // condition_variable
+#include &lt;future&gt;             // async, future, promise
+#include &lt;atomic&gt;             // std::atomic&lt;T&gt;
+//misc
+#include &lt;bitset&gt;          // std::bitset&lt;N&gt;
+#include &lt;initializer_list&gt; // initializer_list&lt;T&gt;
+#include &lt;typeinfo&gt;         // typeid
+#include &lt;type_traits&gt;     // compile-time type predicates: is_integral&lt;T&gt;
+#include &lt;regex&gt;            // regular expressions
+#include &lt;iterator&gt;         // iterators, begin/end, back_inserter
+#include &lt;optional&gt;         // optional&lt;T&gt; (C++17)
+#include &lt;variant&gt;          // variant&lt;T...&gt; (C++17)
+#include &lt;any&gt;              // any (C++17)</code></pre>
+      </details>
+
+      <p>Head file, a quick look up table for cpp file for the compiler</p>
+      <ul>
+        <li>Must be the same name of cpp file</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Ch1. Note 3: Debug</h2>
+      <ul>
+        <li>Deug by dgb</li>
+        <li>Debug by Assert: assert a condition, if failed, info printed to the console to help debug
+          <ul>
+            <li><code>#include &lt;assert.h&gt;</code></li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Assert debug example</summary>
+        <pre><code>...
+assert(A&gt;5); //print out whether A&gt;5
+//if failed
+//a.out: main.cpp:5: int divide(int, int): Assertion `b != 0 &amp;&amp; "divide() called with b == 0"' failed.
+Aborted (core dumped)</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Ch1. Note 4: Multiple files compiling(Day8)</h2>
+      <figure>
+      <img class="normalized" src="assets/compiling.png" alt="comparison">
+      <figcaption>Fig. Multiple files compiling</figcaption>
+    </figure>
+      <ul>
+        <li>Big software projects are typically split among multiple files</li>
+        <li>Helper functions might be separated from main, some code grouped together as a library of functions which accomplish related tasks</li>
+        <li>how do we allow different files used within one program to communicate?
+          <ul>
+            <li>we use header files (.h files) to group together declarations, then <code>#include</code> them into appropriate files</li>
+            <li>A separate .c source file will contain definitions for those functions declared in a .h header file. Typically, functions defined in file.c are declared in a function named file.h</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Header guard and multi-file compile example</summary>
+        <pre><code>#ifndef RECTANGLE_H
+#define RECTANGLE_H
+...
+#endif
+
+$ gcc -std=c99 -pedantic -Wall -Wextra -c functions.c
+$ gcc -std=c99 -pedantic -Wall -Wextra -c mainFile.c
+$ gcc -o main mainFile.o functions.o
+$ ./main</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Ch1. Note 5: Use cmake/make</h2>
+      <p>But manually doing g++ is tedious and cause problems within a project, especially while multiple persons cooperate together. Thus makefile system is created to:</p>
+      <ul>
+        <li>build automation tool that simplifies the process of compiling and linking software projects. -&gt;automation</li>
+        <li>Incremental Builds: Make tracks file dependencies (e.g., main.o depends on main.cpp and header.h). If only main.cpp changes, Make rebuilds only main.o and relinks the executable—saving time in large projects.</li>
+        <li>Consistency: Ensures all developers use the same compilation flags, dependencies, and build steps, reducing "it works on my machine" issues.</li>
+        <li>Scalability: Supports complex projects with multiple files, directories, and targets (e.g., building executables, libraries, documentation, or cleaning up files).</li>
+      </ul>
+
+      <p>Makefile example</p>
+      <ul>
+        <li>A Makefile consists of rules with the format:
+          <ul>
+            <li>Rule to link, Rule to compile, Rule to clean</li>
+          </ul>
+        </li>
+        <li>Define Variables:
+          <ul>
+            <li>Target CXXFlags</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Makefile example code</summary>
+        <pre><code># Define the compiler and flags
+CXX = g++
+CXXFLAGS = -Wall -std=c++11 # Enable warnings and C++11 standard
+
+# Define the target executable
+TARGET = myapp
+
+# Define object files (compiled .cpp files)
+OBJS = main.o utils.o
+
+# Default target: build the executable
+all: $(TARGET)
+
+# Rule to link the executable from object files
+$(TARGET): $(OBJS)
+    $(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
+
+# Rule to compile main.cpp into main.o
+main.o: main.cpp utils.h
+    $(CXX) $(CXXFLAGS) -c main.cpp
+
+# Rule to compile utils.cpp into utils.o
+utils.o: utils.cpp utils.h
+    $(CXX) $(CXXFLAGS) -c utils.cpp
+
+# Phony target to clean up generated files
+clean:
+    rm -f $(TARGET) $(OBJS)</code></pre>
+      </details>
+
+      <p>Once makefile is created, you can run from console to do the build automatically</p>
+      <ul>
+        <li>&gt;&gt;make</li>
+        <li>&gt;&gt;make (if did the incremental change, it will only rebuild the changed part)</li>
+        <li>&gt;&gt;make clean (it will delete all the o file, so you can rebuild everything</li>
+      </ul>
+
+      <h3>Makefiles on different systems:</h3>
+      <ul>
+        <li>On windows, we usually have MinGW (Minimalist GNU for Windows). During the installation, make sure select the mingw32-make package (under "Basic Setup"). So you can run make</li>
+        <li>On MacOS, Linux, G++ /make shall be installed. If not
+          <ul>
+            <li>Sudo apt install gcc g++ make</li>
+          </ul>
+        </li>
+        <li>On windows, if using microsoft visual studio system (compiler is CL instead g++), you can install make plugins or still use MinGW in VS Code
+          <ul>
+            <li>Create a makefile in the root of project folder</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p>However, it`s still complicated to manually edit makefile. To generate makefiles automatically:</p>
+      <ul>
+        <li>CMake: A cross-platform build system generator. It creates Makefiles (or Visual Studio solutions) from a CMakeLists.txt file.</li>
+      </ul>
+
+      <details>
+        <summary>CMakeLists.txt example</summary>
+        <pre><code>cmake_minimum_required(VERSION 3.10)
+project(MyApp)
+set(CMAKE_CXX_STANDARD 11)
+add_executable(myapp main.cpp utils.cpp)
+// Create a Makefile in your project directory.</code></pre>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+</body>
+</html>

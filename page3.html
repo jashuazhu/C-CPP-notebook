@@ -1,0 +1,241 @@
+<!-- Page3.html : Chapter 3 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 3 – Char*, String &amp; stream, File I/O</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="book-page">
+  <header>
+    <h1>Chapter 3 Char*, String &amp; stream , File I/O (Day 5)</h1>
+  </header>
+
+  
+    <section class="card">
+      <h2>3A1) C style stream (Day5)</h2>
+      <ul>
+        <li>Declared as: <code>char s[]="abcvd"; = {'a','b','c','v','d','\0'}</code>
+          <ul>
+            <li>Auto add ‘\0’ null</li>
+          </ul>
+        </li>
+        <li>Quote as <code>s[1]</code></li>
+        <li><code>printf</code> use %s</li>
+        <li><code>#include&lt;string.h&gt;</code> to use strcpy etc
+          <ul>
+            <li><code>strlen(s)</code> returns length of string s, not including the \0</li>
+            <li><code>strcmp(s1, s2)</code> compares two strings according to ASCII value
+              <ul>
+                <li>positive: s1 after s2</li>
+              </ul>
+            </li>
+            <li><code>strcpy(s1, s2)</code> copy effect is like s1 = s2
+              <ul>
+                <li>s1 must be declared with a sufficient size， risk overflow, thus <code>strncpy(s1,s2,n)</code></li>
+              </ul>
+            </li>
+            <li><code>strcat(s1, s2)</code> concatenate effect is like s1 = s1 + s2
+              <ul>
+                <li>s1 must be declared with a sufficient size</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>C stream code example</summary>
+        <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char arr[] = {'A', 'B', 'C','x', '\0', 'y', 'z' }; //'0' trunscate
+    printf("%s \n",arr);
+    char a[]="string";
+    printf("the string %s has length as %d, and size of %d bytes\n",a,strlen(a),sizeof(a));
+    printf("%lu, %lu\n",strlen(arr), sizeof(arr));//strlen=4 ,sizeof(arr_ptr)=7 bytes(ch is 1 byte)
+    char arrcopy[2];
+    strcpy(arrcopy,arr);//arrcopy=arroverflow
+    printf("%s \n",arrcopy);// unpredicted output
+    //wrong copy
+    printf("%s \n",a);
+    char acopy[6];
+    for (int i=0;i&lt;strlen(a);++i){
+        acopy[i]=a[i];//less than 7, thus unpredicted of acopy
+    }
+    printf("%s \n",acopy);
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>3A2) Iostream (c++), fstream, sstream(c++), fstream</h2>
+      <ul>
+        <li>Iostream: cin/cout
+          <ul>
+            <li><code>cout&lt;&lt;""&lt;&lt;a&lt;&lt;endl;</code></li>
+            <li><code>cin&gt;&gt;a&gt;&gt;b&gt;&gt;c;</code>
+              <ul>
+                <li>/separated by space(s), tabs, newlines,</li>
+                <li>type matching auto</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Whatif not matching?</li>
+        <li><code>cin.fail()</code>,<code>cin.clear()</code></li>
+        <li><code>getline(cin,line)</code>: will get full line</li>
+        <li>sstream: in/out to a string
+          <ul>
+            <li>Why: each to construct a complicated output, for example, print out a matrix of signs, a picture of mouse.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>Iostream example</summary>
+        <pre><code>Int x;
+cin&gt;&gt;x
+&gt;&gt;abc
+//not able to match, x is not changed
+//cin.fail() become true;
+//all the later cin also fails until you clear the error; cin.clear();
+Int x;
+String y;
+cin&gt;&gt;x&gt;&gt;y;
+&gt;&gt;123abc
+x=123
+y=abc</code></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Chapter 3B,File I/O, fstream I/O:</h2>
+      <h3>C style (Day 6)</h3>
+      <ul>
+        <li><code>fopen(filename,"r")</code>: option “r”,”w”,”r+”,”w+”</li>
+        <li><code>fclose(pointer)</code></li>
+        <li><code>Fscanf</code>, <code>fprintf</code>,</li>
+        <li><code>feof(fileptr)</code> returns non-zero if we’ve read past the end of the file</li>
+        <li><code>ferror(fileptr)</code> returns non-zero if file is in an error state</li>
+        <li><code>rewind(fileptr)</code> returns fileptr to beginning of file</li>
+      </ul>
+
+      <h3>C++style: fstream (Day 25)</h3>
+      <ul>
+        <li><code>Std::ifstream in(filename); std::ofstream out(filename)</code>
+          <ul>
+            <li>Ifstream = read</li>
+            <li>ofstream =overwrite</li>
+          </ul>
+        </li>
+        <li>More option explicitly by fstream
+          <ul>
+            <li><code>ofstream out("file.txt", ios::out | ios::trunc);</code> //default, overwrite</li>
+            <li><code>ofstream out("file.txt", ios::out | ios::trunc);</code> //append</li>
+            <li><code>fstream file("file.txt", ios::in | ios::out);</code> //read and write on same file</li>
+            <li><code>fstream file("file.txt", ios::in | ios::out | ios::app);</code></li>
+          </ul>
+        </li>
+        <li>Fs.functions
+          <ul>
+            <li><code>file.is_open()</code></li>
+            <li><code>file.close()</code></li>
+            <li><code>file.seekg(0);</code> //set the read pointer to the start of file</li>
+            <li><code>file.rewind()</code>//equivalent to file.seekg(0)</li>
+            <li><code>file.seekp(0);</code> //set the write pointer to the start of file</li>
+            <li><code>file.tellg();</code>//return current pointer of read pointer</li>
+            <li><code>file.tellp();</code>//return current pointer of write pointer</li>
+            <li><code>ss.str()</code> to get the buffer contents</li>
+          </ul>
+        </li>
+      </ul>
+
+      <details>
+        <summary>File I/O C code example</summary>
+        <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+//c style
+int main(){
+    FILE IN=fopen("input.txt","r");
+    if (IN==NULL){
+        printf("error open the file to read\n");
+        return -1;
+    }
+    int a=0,b=0;
+    if (fscanf(IN, "%d%d", &amp;a, &amp;b) != 2) {
+        printf("Error reading data from file\n");
+        fclose(IN); // Close before exiting
+        return -1;
+    }
+    fclose(IN);
+    FILE OUT=fopen("input.txt","w+");
+    int c=a+b;
+    if (OUT==NULL){
+        printf("error open the file to write\n");
+        return -1;
+    }
+    fprintf(OUT,"%d\n",c);
+    fclose(OUT);
+    return 0;
+}</code></pre>
+      </details>
+
+      <details>
+        <summary>File I/O C++ code example (stringstream)</summary>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+int main(){
+    std::stringstream ss;
+    std:ofstream ofile( "hello.txt" );
+    ss &lt;&lt; "Hello, world!" &lt;&lt; std::endl;
+    if (!ifile.is_open()) {
+        std::cout &lt;&lt; "failed to open hello.txt" &lt;&lt; std::endl;
+        return 1;
+    }
+    ofile&lt;&lt;ss.str();
+    std::cout &lt;&lt; ss.str();
+    return 0;
+}</code></pre>
+      </details>
+
+      <details>
+        <summary>File I/O C++ code example (seekg / tellg)</summary>
+        <pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+int main() {
+    ifstream file("data.txt", ios::in);
+    if (!file.is_open()) {
+        cerr &lt;&lt; "Failed to open file!" &lt;&lt; endl;
+        return 1;
+    }
+    // 1. Move to byte 7 (0-indexed)
+    file.seekg(7, ios::beg);
+    cout &lt;&lt; "Current position after seekg(7, ios::beg): " &lt;&lt; file.tellg() &lt;&lt; endl; // Output: 7
+    // 2. Read the character at position 7
+    char c;
+    file.get(c);
+    cout &lt;&lt; "Character at position 7: " &lt;&lt; c &lt;&lt; endl; // Output: 'W'
+    // 3. Move to byte 13 (start of the number "123")
+    file.seekg(13, ios::beg);
+    cout &lt;&lt; "Current position after seekg(13, ios::beg): " &lt;&lt; file.tellg() &lt;&lt; endl; // Output: 13
+    // 4. Read the number
+    int num;
+    file &gt;&gt; num;
+    cout &lt;&lt; "Number at position 13: " &lt;&lt; num &lt;&lt; endl; // Output: 123
+    file.close();
+    return 0;
+}</code></pre>
+      </details>
+    </section>
+    <footer class="site-footer">
+        <a class="bookmark" href="index.html" title="Return">Return ▶ Main</a>
+        <p>© C/C++ Review Notebook</p>
+  </footer>
+</main>
+
+</body>
+</html>
